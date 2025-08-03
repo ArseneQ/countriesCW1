@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Post - TravelTales</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/post.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <div class="container">
+      <h1 class="logo">TravelTales</h1>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/countries.html">Countries</a></li>
+        <li id="profile-link" style="display: none;"><a href="/profile.html">My Profile</a></li>
+        <li id="login-link"><a href="/login.html">Login</a></li>
+        <li id="register-link"><a href="/signup.html">Register</a></li>
+        <li id="logout-link" style="display: none;"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+      <div id="post-container">
+        <div class="loading-spinner">Loading...</div>
+      </div>
+
+      <div class="post-actions" id="post-actions" style="display: none;">
+        <button id="edit-post-btn" class="btn btn-secondary">Edit Post</button>
+        <button id="delete-post-btn" class="btn btn-danger">Delete Post</button>
+      </div>
+
+      <div class="post-likes">
+        <button id="like-btn" class="btn-like"><span id="like-count">L</span></button>
+        <button id="dislike-btn" class="btn-dislike"> <span id="dislike-count">DL</span></button>
+      </div>
+
+      <div class="comments-section">
+        <h3>Comments</h3>
+        <div id="comments-container">
+        </div>
+
+        <div id="comment-form-container" style="display: none;">
+          <form id="comment-form">
+            <div class="form-group">
+              <label for="comment-content">Add a Comment</label>
+              <textarea id="comment-content" name="content" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Post Comment</button>
+          </form>
+        </div>
+        <div id="login-to-comment" style="display: none;">
+          <p>Please <a href="/login.html">login</a> to leave a comment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="/js/main.js"></script>
+  <script src="/js/post.js"></script>
+</body>
+</html>

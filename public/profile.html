@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - TravelTales</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <div class="container">
+      <h1 class="logo">TravelTales</h1>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/countries.html">Countries</a></li>
+        <li id="profile-link"><a href="/profile.html" class="active">My Profile</a></li>
+        <li id="login-link"><a href="/login.html">Login</a></li>
+        <li id="register-link"><a href="/signup.html">Register</a></li>
+        <li id="logout-link" style="display: none;"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="profile-header">
+    <div class="container">
+      <div id="profile-info">
+        <div class="loading-spinner">Loading...</div>
+      </div>
+      
+      <div id="follow-actions" style="display: none;">
+        <button id="follow-btn" class="btn btn-primary">Follow</button>
+        <button id="unfollow-btn" class="btn btn-secondary" style="display: none;">Unfollow</button>
+      </div>
+      
+      <div id="profile-actions" style="display: none;">
+        <a href="/create-post.html" class="btn btn-primary">Create New Post</a>
+        <a href="/edit-profile.html" class="btn btn-secondary">Edit Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile-tabs">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="posts">Posts</button>
+        <button class="tab-btn" data-tab="followers">Followers</button>
+        <button class="tab-btn" data-tab="following">Following</button>
+      </div>
+      
+      <div id="tab-content">
+        <div id="posts-tab" class="tab-pane active">
+          <div id="user-posts" class="posts-grid">
+          </div>
+          <div class="pagination" id="posts-pagination">
+          </div>
+        </div>
+        
+        <div id="followers-tab" class="tab-pane">
+          <div id="followers-list" class="user-list">
+          </div>
+        </div>
+        
+        <div id="following-tab" class="tab-pane">
+          <div id="following-list" class="user-list">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

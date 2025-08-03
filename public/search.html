@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search - TravelTales</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/search.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <div class="container">
+      <h1 class="logo">TravelTales</h1>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/search.html" class="active">Search</a></li>
+        <li><a href="/countries.html">Countries</a></li>
+        <li id="profile-link" style="display: none;"><a href="/profile.html">My Profile</a></li>
+        <li id="login-link"><a href="/login.html">Login</a></li>
+        <li id="register-link"><a href="/signup.html">Register</a></li>
+        <li id="logout-link" style="display: none;"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="search-section">
+    <div class="container">
+      <h2>Search Blog Posts</h2>
+      
+      <div class="search-options">
+        <div class="search-tabs">
+          <button class="tab-btn active" data-tab="country">Search by Country</button>
+          <button class="tab-btn" data-tab="user">Search by User</button>
+        </div>
+        
+        <div id="country-search" class="search-tab active">
+          <form id="country-search-form">
+            <div class="form-group">
+              <label for="country-select">Select a Country</label>
+              <select id="country-select" name="country" required>
+                <option value="">-- Select a country --</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+        
+        <div id="user-search" class="search-tab">
+          <form id="user-search-form">
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" placeholder="Enter username" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+      </div>
+      
+      <div id="search-results">
+        <h3 id="results-heading" style="display: none;">Search Results</h3>
+        <div id="posts-container" class="posts-grid">
+        </div>
+        <div class="pagination" id="pagination-controls">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

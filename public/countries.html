@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countries - TravelTales</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/countries.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <div class="container">
+      <h1 class="logo">TravelTales</h1>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/countries.html" class="active">Countries</a></li>
+        <li id="profile-link" style="display: none;"><a href="/profile.html">My Profile</a></li>
+        <li id="login-link"><a href="/login.html">Login</a></li>
+        <li id="register-link"><a href="/signup.html">Register</a></li>
+        <li id="logout-link" style="display: none;"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="countries-section">
+    <div class="container">
+      <h2>Explore Countries</h2>
+      
+      <div class="country-search-box">
+        <input type="text" id="country-search" placeholder="Search for a country...">
+      </div>
+      
+      <div class="country-selection">
+        <label for="country-dropdown">Select a Country:</label>
+        <select id="country-dropdown">
+          <option value="">-- Select a country --</option>
+        </select>
+      </div>
+      
+      <div id="country-details" style="display: none;">
+        <div class="country-card">
+          <div class="country-header">
+            <img id="country-flag" src="" alt="Country flag">
+            <h3 id="country-name"></h3>
+          </div>
+          
+          <div class="country-info">
+            <div class="info-item">
+              <strong>Capital:</strong>
+              <span id="country-capital"></span>
+            </div>
+            
+            <div class="info-item">
+              <strong>Region:</strong>
+              <span id="country-region"></span>
+            </div>
+            
+            <div class="info-item">
+              <strong>Population:</strong>
+              <span id="country-population"></span>
+            </div>
+            
+            <div class="info-item">
+              <strong>Languages:</strong>
+              <div id="country-languages"></div>
+            </div>
+            
+            <div class="info-item">
+              <strong>Currencies:</strong>
+              <div id="country-currencies"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/countries.js"></script>
+</body>
+</html>

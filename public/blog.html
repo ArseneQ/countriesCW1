@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelTales - Blog Posts</title>
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/blog.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">TravelTales</div>
+        <div class="nav-menu">
+          <a href="/">Home</a>
+          <a href="/blogs.html" class="active">Blogs</a>
+          <a href="/search.html">Search</a>
+          <div class="auth-links">
+            <a href="/login.html">Login</a>
+            <a href="/signup.html" class="btn">Sign Up</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="blog-header">
+        <h1>Travel Stories</h1>
+        <div id="create-post-button" style="display: none;">
+          <a href="/create-post.html" class="btn btn-primary">Share Your Story</a>
+        </div>
+      </div>
+
+      <div class="blog-filters">
+        <input type="text" id="country-filter" placeholder="Filter by country...">
+        <button id="filter-button" class="btn">Filter</button>
+        <button id="clear-filter" class="btn btn-secondary">Clear</button>
+      </div>
+      
+      <div id="user-posts-link" style="display: none; margin: 15px 0;">
+        <a href="/my-posts.html">View your posts</a>
+      </div>
+
+      <div id="posts-container" class="blog-posts">
+        <div class="loading">Loading posts...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 TravelTales</p>
+    </div>
+  </footer>
+
+  <script>
+    async function checkLoginStatus() {
+      try {
+        const res = await fetch('/auth/current-user', {
+          method: 'GET',
+          credentials: 'include'
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok && data.loggedIn) {
+          const authLinks = document.querySelector('.auth-links');
+          
+          authLinks.innerHTML = '';
+          
+          const profileLink = document.createElement('a');
+          profileLink.href = '/profile.html';
+          profileLink.textContent = 'Profile';
+          authLinks.appendChild(profileLink);
+          
+          const dashboardLink = document.createElement('a');
+          dashboardLink.href = '/dashboard.html';
+          dashboardLink.textContent = 'Dashboard';
+          authLinks.appendChild(dashboardLink);
+          
+          const usernameSpan = document.createElement('span');
+          usernameSpan.textContent = data.user.username;
+          usernameSpan.className = 'username';
+          authLinks.appendChild(usernameSpan);
+          
+          const logoutBtn = document.createElement('a');
+          logoutBtn.href = '#';
+          logoutBtn.textContent = 'Logout';
+          logoutBtn.className = 'btn';
+          logoutBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const logoutRes = await fetch('/auth/logout', {
+              method: 'POST',
+              credentials: 'include'
+            });
+            
+            if (logoutRes.ok) {
+              window.location.reload();
+            }
+          });
+          authLinks.appendChild(logoutBtn);
+          
+          document.getElementById('create-post-button').style.display = 'block';
+          document.getElementById('user-posts-link').style.display = 'block';
+        }
+      } catch (error) {
+        console.error('Error checking login status:', error);
+      }
+    }
+
+
+    function formatDate(dateString) {
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      return new Date(dateString).toLocaleDateString(undefined, options);
+    }
+
+
+    function formatVisitDate(visitDate) {
+      if (/^\d{4}$/.test(visitDate)) {
+        return visitDate;
+      }
+
+      try {
+        return formatDate(visitDate);
+      } catch (e) {
+        return visitDate;
+      }
+    }
+
+    function createPostCard(post) {
+      const postCard = document.createElement('div');
+      postCard.className = 'blog-card';
+      
+      const contentPreview = post.content.length > 150 
+        ? post.content.substring(0, 150) + '...' 
+        : post.content;
+      
+      postCard.innerHTML = `
+        <h2>${post.title}</h2>
+        <div class="blog-meta">
+          <span class="country">${post.country_name}</span>
+          <span class="author">By ${post.author}</span>
+          <span class="date">Visited ${formatVisitDate(post.visit_date)}</span>
+        </div>
+        <p>${contentPreview}</p>
+        <a href="/post.html?id=${post.id}" class="read-more">Read more</a>
+      `;
+      
+      return postCard;
+    }
+
+    async function fetchPosts(country = null) {
+      const postsContainer = document.getElementById('posts-container');
+      postsContainer.innerHTML = '<div class="loading">Loading posts...</div>';
+      
+      try {
+        let url = '/blog/posts';
+        if (country) {
+          url = `/blog/posts/country/${encodeURIComponent(country)}`;
+        }
+        
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        postsContainer.innerHTML = '';
+        
+        if (data.posts && data.posts.length > 0) {
+          data.posts.forEach(post => {
+            postsContainer.appendChild(createPostCard(post));
+          });
+        } else {
+          postsContainer.innerHTML = '<div class="no-posts">No blog posts found.</div>';
+        }
+      } catch (error) {
+        console.error('Error fetching posts:', error);
+        postsContainer.innerHTML = '<div class="error">Error loading blog posts. Please try again later.</div>';
+      }
+    }
+
+    function setupFilter() {
+      const filterButton = document.getElementById('filter-button');
+      const clearFilterButton = document.getElementById('clear-filter');
+      const countryFilter = document.getElementById('country-filter');
+      
+      filterButton.addEventListener('click', () => {
+        const country = countryFilter.value.trim();
+        if (country) {
+          fetchPosts(country);
+        }
+      });
+      
+      clearFilterButton.addEventListener('click', () => {
+        countryFilter.value = '';
+        fetchPosts();
+      });
+      
+      countryFilter.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') {
+          const country = countryFilter.value.trim();
+          if (country) {
+            fetchPosts(country);
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkLoginStatus();
+      fetchPosts();
+      setupFilter();
+    });
+  </script>
+</body>
+</html>

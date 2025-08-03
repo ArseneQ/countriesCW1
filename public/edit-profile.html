@@ -1,0 +1,56 @@
+<!-- edit-profile.html - Edit user profile -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile - TravelTales</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <div class="container">
+      <h1 class="logo">TravelTales</h1>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/countries.html">Countries</a></li>
+        <li id="profile-link"><a href="/profile.html">My Profile</a></li>
+        <li id="logout-link"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-form-container">
+      <h2>Edit Profile</h2>
+      <form id="edit-profile-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+        </div>
+        <div class="form-group">
+          <label for="new-password">New Password (leave blank to keep current)</label>
+          <input type="password" id="new-password" name="password">
+        </div>
+        <div class="form-group">
+          <label for="current-password">Current Password (required for password change)</label>
+          <input type="password" id="current-password" name="currentPassword">
+        </div>
+        <div class="form-alert" id="profile-alert"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <a href="/profile.html" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/edit-profile.js"></script>
+</body>
+</html>

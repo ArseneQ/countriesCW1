@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelTales</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <div class="container">
+      <h1 class="logo">TravelTales</h1>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/search.html">Search</a></li>
+        <li><a href="/countries.html">Countries</a></li>
+        <li id="profile-link" style="display: none;"><a href="/profile.html">My Profile</a></li>
+        <li id="login-link"><a href="/login.html">Login</a></li>
+        <li id="register-link"><a href="/signup.html">Register</a></li>
+        <li id="logout-link" style="display: none;"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Share Your Travel Adventures</h2>
+      <p>Join our community to share your experiences and discover new destinations</p>
+    </div>
+  </section>
+
+  <section class="blog-posts">
+    <div class="container">
+      <div class="section-header">
+        <h2>Recent Travel Stories</h2>
+        <div class="sort-options">
+          <label for="sort-by">Sort by:</label>
+          <select id="sort-by" name="sort-by">
+            <option value="newest">Newest</option>
+            <option value="most_liked">Most Liked</option>
+            <option value="most_commented">Most Commented</option>
+          </select>
+        </div>
+      </div>
+      <div id="posts-container" class="posts-grid">
+        <div class="loading-spinner">Loading...</div>
+      </div>
+      <div class="pagination" id="pagination-controls">
+      </div>
+    </div>
+  </section>
+
+
+  <section class="following-feed" id="following-feed" style="display: none;">
+    <div class="container">
+      <h2>From People You Follow</h2>
+      <div id="following-posts-container" class="posts-grid">
+      </div>
+      <div class="pagination" id="following-pagination-controls">
+      </div>
+    </div>
+  </section>
+  <script src="/js/main.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
